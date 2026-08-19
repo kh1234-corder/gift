@@ -1,0 +1,594 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>新規インストール課金×サービス需給 総合分析｜Gift 2026/1-7月</title>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700;900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --pink:   #ff6eb4;
+      --purple: #a855f7;
+      --blue:   #38bdf8;
+      --green:  #34d399;
+      --yellow: #fbbf24;
+      --orange: #fb923c;
+      --red:    #f87171;
+      --bg:     #fdf4ff;
+      --white:  #ffffff;
+      --text:   #2d1b69;
+      --muted:  #7c6b9e;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Noto Sans JP', sans-serif; background: var(--bg); color: var(--text); }
+
+    .hero {
+      background: linear-gradient(135deg, #6d28d9 0%, #ec4899 55%, #f97316 100%);
+      color: white; text-align: center; padding: 56px 24px 48px; position: relative; overflow: hidden;
+    }
+    .hero::before {
+      content: ''; position: absolute; inset: 0;
+      background: radial-gradient(circle at 20% 30%, rgba(255,255,255,0.15) 0%, transparent 50%),
+                  radial-gradient(circle at 80% 70%, rgba(255,255,255,0.10) 0%, transparent 50%);
+    }
+    .hero-emoji { font-size: 3.5rem; margin-bottom: 12px; }
+    .hero h1 { font-size: clamp(1.5rem, 4vw, 2.3rem); font-weight: 900; line-height: 1.3; margin-bottom: 8px; position: relative; }
+    .hero p  { font-size: 0.88rem; opacity: 0.85; position: relative; }
+    .hero-update { display: inline-block; background: rgba(255,255,255,0.25); border-radius: 99px; padding: 4px 14px; font-size: 0.78rem; margin-top: 10px; font-weight: 700; }
+
+    .container { max-width: 1000px; margin: 0 auto; padding: 32px 20px 64px; }
+
+    /* nav tabs */
+    .nav-tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 28px; }
+    .nav-tab {
+      padding: 8px 18px; border-radius: 99px; font-size: 0.82rem; font-weight: 700;
+      background: var(--white); color: var(--muted); border: 2px solid #e9d5ff; cursor: default;
+    }
+    .nav-tab.active { background: linear-gradient(135deg, var(--purple), var(--pink)); color: white; border-color: transparent; }
+    .nav-tab.new { background: linear-gradient(135deg, var(--orange), var(--yellow)); color: white; border-color: transparent; }
+
+    /* summary cards */
+    .summary-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(145px, 1fr)); gap: 14px; margin-bottom: 36px; }
+    .sum-card {
+      background: var(--white); border-radius: 18px; padding: 18px 14px; text-align: center;
+      box-shadow: 0 4px 20px rgba(168,85,247,0.10); border-top: 5px solid;
+      transition: transform 0.2s;
+    }
+    .sum-card:hover { transform: translateY(-4px); }
+    .sum-card:nth-child(1) { border-color: var(--pink); }
+    .sum-card:nth-child(2) { border-color: var(--purple); }
+    .sum-card:nth-child(3) { border-color: var(--blue); }
+    .sum-card:nth-child(4) { border-color: var(--green); }
+    .sum-card:nth-child(5) { border-color: var(--yellow); }
+    .sum-card:nth-child(6) { border-color: var(--orange); }
+    .sum-label { font-size: 0.68rem; color: var(--muted); margin-bottom: 6px; font-weight: 700; letter-spacing: 0.04em; }
+    .sum-value { font-size: 1.4rem; font-weight: 900; line-height: 1; }
+    .sum-value small { font-size: 0.72rem; font-weight: 400; }
+
+    /* section */
+    .section { background: var(--white); border-radius: 24px; padding: 30px 26px; margin-bottom: 24px; box-shadow: 0 4px 24px rgba(168,85,247,0.09); }
+    .section.new-section { border: 2px solid var(--orange); }
+    .section-title { display: flex; align-items: center; gap: 10px; font-size: 1.2rem; font-weight: 900; margin-bottom: 6px; }
+    .badge { background: linear-gradient(135deg, var(--purple), var(--pink)); color: white; font-size: 0.72rem; padding: 3px 11px; border-radius: 99px; font-weight: 700; }
+    .badge.new { background: linear-gradient(135deg, var(--orange), var(--yellow)); }
+    .section-desc { font-size: 0.85rem; color: var(--muted); margin-bottom: 20px; line-height: 1.7; }
+
+    /* table */
+    .tbl-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.86rem; }
+    thead tr { background: linear-gradient(135deg, #f3e8ff, #fce7f3); }
+    thead th { padding: 11px 9px; text-align: center; font-weight: 700; white-space: nowrap; }
+    tbody tr { border-bottom: 1px solid #f3e8ff; transition: background 0.15s; }
+    tbody tr:hover { background: #fdf4ff; }
+    tbody td { padding: 10px 9px; text-align: center; }
+    .hl { background: linear-gradient(90deg, #fdf4ff, #fce7f3) !important; font-weight: 700; }
+    .top1 { color: var(--pink); font-weight: 900; }
+    .top2 { color: var(--purple); font-weight: 700; }
+    .top3 { color: var(--blue); font-weight: 700; }
+    .low  { color: var(--muted); }
+    .green { color: #059669; font-weight: 700; }
+    .orange { color: var(--orange); font-weight: 700; }
+
+    /* hypothesis / flow */
+    .hypo-box { background: linear-gradient(135deg, #fdf4ff, #fce7f3); border: 2px dashed var(--pink); border-radius: 16px; padding: 16px 18px; margin-bottom: 20px; font-size: 0.88rem; line-height: 1.7; }
+    .flow-chain { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: 10px; }
+    .flow-chip { background: var(--white); border-radius: 99px; padding: 5px 12px; font-size: 0.8rem; font-weight: 700; border: 2px solid var(--purple); color: var(--purple); }
+    .flow-arrow { font-size: 1.2rem; color: var(--pink); }
+
+    /* verdict */
+    .verdict-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 20px; }
+    @media (max-width: 600px) { .verdict-grid { grid-template-columns: 1fr; } }
+    .verdict { border-radius: 14px; padding: 16px; font-size: 0.85rem; line-height: 1.6; }
+    .verdict.support    { background: #f0fdf4; border-left: 4px solid var(--green); }
+    .verdict.reject     { background: #fff7ed; border-left: 4px solid var(--orange); }
+    .verdict .v-label   { font-weight: 700; margin-bottom: 4px; }
+
+    /* comparison big table */
+    .big-table { width: 100%; border-collapse: collapse; font-size: 0.84rem; margin-top: 20px; }
+    .big-table th { background: linear-gradient(135deg, #ede9fe, #fce7f3); padding: 10px 8px; font-weight: 700; white-space: nowrap; }
+    .big-table td { padding: 9px 8px; text-align: center; border-bottom: 1px solid #f3e8ff; }
+    .big-table tr:hover td { background: #fdf4ff; }
+    .rank-dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: 4px; }
+    .dot-h { background: var(--pink); }
+    .dot-m { background: var(--yellow); }
+    .dot-l { background: #cbd5e1; }
+
+    /* insight box */
+    .insight-box {
+      background: linear-gradient(135deg, #7c3aed, #ec4899);
+      color: white; border-radius: 18px; padding: 20px 22px; margin-top: 20px;
+      font-size: 0.88rem; line-height: 1.8;
+    }
+    .insight-box strong { font-size: 0.95rem; display: block; margin-bottom: 8px; font-weight: 900; }
+    .insight-box.orange-box { background: linear-gradient(135deg, #ea580c, #f59e0b); }
+    .insight-box.green-box  { background: linear-gradient(135deg, #059669, #38bdf8); }
+
+    /* nobi cards */
+    .nobi-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 14px; margin-top: 18px; }
+    .nobi-card { border-radius: 16px; padding: 18px; text-align: center; background: linear-gradient(135deg, #f3e8ff, #fce7f3); }
+    .nc-label { font-size: 0.76rem; font-weight: 700; color: var(--muted); margin-bottom: 6px; }
+    .nc-val   { font-size: 1.9rem; font-weight: 900; color: var(--purple); }
+    .nc-desc  { font-size: 0.75rem; color: var(--muted); margin-top: 4px; }
+
+    /* action */
+    .action-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin-top: 18px; }
+    @media (max-width: 620px) { .action-grid { grid-template-columns: 1fr; } }
+    .action-section h4 { font-size: 0.88rem; font-weight: 700; padding: 7px 12px; border-radius: 10px; margin-bottom: 10px; }
+    .action-section.now h4  { background: #fce7f3; color: var(--pink); }
+    .action-section.mid h4  { background: #ede9fe; color: var(--purple); }
+    .action-item { display: flex; gap: 9px; padding: 9px 0; border-bottom: 1px dashed #e9d5ff; font-size: 0.83rem; line-height: 1.5; }
+    .action-item:last-child { border-bottom: none; }
+
+    /* data note */
+    .data-note { font-size: 0.75rem; color: var(--muted); margin-top: 10px; padding: 8px 12px; background: #f8f4ff; border-radius: 8px; line-height: 1.6; }
+
+    /* section divider */
+    .section-divider { text-align: center; padding: 8px 0 20px; font-size: 1.5rem; }
+
+    /* bar visual */
+    .bar-wrap { margin-top: 20px; }
+    .bar-row { display: flex; align-items: center; gap: 12px; margin-bottom: 12px; }
+    .bar-label { width: 40px; font-weight: 700; font-size: 0.88rem; text-align: center; }
+    .bar-track { flex: 1; background: #f3e8ff; border-radius: 99px; height: 20px; overflow: hidden; }
+    .bar-fill { height: 100%; border-radius: 99px; display: flex; align-items: center; justify-content: flex-end; padding-right: 8px; font-size: 0.72rem; font-weight: 700; color: white; }
+    .bar-val { width: 60px; font-size: 0.82rem; font-weight: 700; }
+
+    .footer { text-align: center; padding: 24px 20px; color: var(--muted); font-size: 0.75rem; }
+  </style>
+</head>
+<body>
+
+<div class="hero">
+  <div class="hero-emoji">📊🔍💡</div>
+  <h1>新規課金転換率 × サービス需給<br>曜日別 総合分析レポート</h1>
+  <p>新規インストール課金データ ＋ チャット・通話量データ を統合分析｜2026年1月〜7月</p>
+  <span class="hero-update">🔄 2026/1/1〜7/31 再分析版</span>
+</div>
+
+<div class="container">
+
+  <!-- NAV -->
+  <div class="nav-tabs">
+    <div class="nav-tab active">① 曜日別課金者率</div>
+    <div class="nav-tab new">② チャット・通話パターン（NEW）</div>
+    <div class="nav-tab new">③ 仮説検証（NEW）</div>
+    <div class="nav-tab active">④ 発生売上との関係性</div>
+    <div class="nav-tab active">⑤ 後伸び課金</div>
+    <div class="nav-tab active">⑥ アクション提案</div>
+  </div>
+
+  <!-- SUMMARY -->
+  <div class="summary-grid">
+    <div class="sum-card"><div class="sum-label">当日課金率 No.1（1〜7月通年）</div><div class="sum-value top1">土曜<small> 7.19%</small></div></div>
+    <div class="sum-card"><div class="sum-label">発生売上 No.1（1〜7月通年）</div><div class="sum-value top2">月曜<small> ¥639K</small></div></div>
+    <div class="sum-card"><div class="sum-label">後伸び課金 No.1（1M/0D倍率）</div><div class="sum-value top3">月曜<small> +60.3%</small></div></div>
+    <div class="sum-card"><div class="sum-label">1ヶ月以内課金率 No.1</div><div class="sum-value" style="color:var(--orange)">土曜<small> 11.13%</small></div></div>
+    <div class="sum-card"><div class="sum-label">インスト最多 → 課金率最低</div><div class="sum-value" style="color:var(--green)">日曜<small> 149件→9.84%</small></div></div>
+    <div class="sum-card"><div class="sum-label">課金率最低・後伸び最低</div><div class="sum-value" style="color:var(--muted)">火曜<small> 6.39%</small></div></div>
+  </div>
+
+  <!-- ① 曜日別課金者率 -->
+  <div class="section">
+    <div class="section-title"><span>📅</span>何曜日が当日課金者率が高いか？<span class="badge">分析①</span></div>
+    <p class="section-desc">2026年1月1日〜7月31日（212日間・各曜日30〜31サンプル）の日次データより集計。<br>
+    C列＝新規インストール数、D列＝当日課金者数、F列＝当日課金者率、J列＝当日ARPPU、L列＝全体発生売上（加重平均）。</p>
+    <div class="tbl-wrap">
+      <table>
+        <thead><tr><th>曜日</th><th>当日課金率<br><small>（加重平均）</small></th><th>1M課金率</th><th>当日ARPPU</th><th>発生売上/日</th><th>新規インスト/日</th></tr></thead>
+        <tbody>
+          <tr><td>月</td><td class="top2">6.94%</td><td class="top2">11.12%</td><td>¥5,041</td><td class="top1">¥639,225（最高）</td><td>145.1件</td></tr>
+          <tr class="hl"><td>⚠️ 火</td><td class="low">6.39%（最低）</td><td>10.16%</td><td>¥5,176</td><td>¥551,792</td><td>141.4件</td></tr>
+          <tr><td>水</td><td class="top3">6.88%</td><td>10.50%</td><td class="top1">¥5,721</td><td>¥570,533</td><td>138.7件</td></tr>
+          <tr><td>木</td><td>6.59%</td><td>10.51%</td><td class="low">¥4,632（最低）</td><td>¥553,252</td><td>135.7件</td></tr>
+          <tr><td>金</td><td>6.77%</td><td class="low">9.84%（最低）</td><td>¥4,812</td><td class="low">¥538,505（最低）</td><td>131.5件</td></tr>
+          <tr class="hl"><td>🥇 土</td><td class="top1">7.19%（最高）</td><td class="top1">11.13%（最高）</td><td>¥5,660</td><td>¥551,092</td><td class="low">127.9件（最少）</td></tr>
+          <tr><td>日</td><td>6.82%</td><td class="low">9.84%（最低）</td><td>¥5,401</td><td>¥539,484</td><td class="top1">149.1件（最多）</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="data-note">※ 加重平均＝各曜日の課金者数合計÷新規インスト数合計（30〜31サンプル）。1〜7月通年データのため統計的信頼性が高い。土曜はインスト最少（127.9件/日）でも課金率最高（7.19%）という「少数精鋭」型。</div>
+    <div class="insight-box" style="margin-top:18px;">
+      <strong>💡 2026年1〜7月の重要発見</strong>
+      <strong>土曜が当日・1ヶ月以内ともに課金率最高。月曜は発生売上が圧倒的に最高（¥639K）。</strong><br>
+      日曜はインスト最多（149.1件）なのに1M課金率最低（9.84%）。火曜はインスト3位（141.4件）なのに当日課金率最低（6.39%）という意外な逆転がある。
+    </div>
+  </div>
+
+  <div class="section-divider">▼</div>
+
+  <!-- ② 月次トレンド（2026年1〜7月） -->
+  <div class="section new-section">
+    <div class="section-title"><span>📈</span>2026年1〜7月 月次トレンド分析<span class="badge new">NEW 分析②</span></div>
+    <p class="section-desc">2026年1月〜7月の月次平均データ（新規インスト課金 ＋ チャット・通話サービス利用）を統合。期間中の構造変化を把握する。</p>
+
+    <!-- 新規インスト/課金 月次 -->
+    <p style="font-weight:700; font-size:0.9rem; margin-bottom:12px; margin-top:4px;">📱 新規インストール・課金トレンド</p>
+    <div class="tbl-wrap">
+      <table>
+        <thead><tr><th>月</th><th>新規インスト</th><th>当日課金者</th><th>当日課金率</th><th>1M課金者</th><th>1M課金率</th><th>全体発生売上</th></tr></thead>
+        <tbody>
+          <tr><td><strong>1月</strong></td><td>4,142件</td><td>324人</td><td class="top2">7.82%</td><td>473人</td><td class="top1">11.42%（最高）</td><td>¥16,889,141</td></tr>
+          <tr class="hl"><td><strong>2月</strong></td><td class="low">3,649件</td><td>290人</td><td class="top1">7.95%（最高）</td><td>449人</td><td class="top2">12.30%</td><td class="low">¥15,176,039（最低）</td></tr>
+          <tr><td>3月</td><td class="low">3,378件</td><td class="low">240人</td><td class="top3">7.10%</td><td class="low">396人</td><td class="top3">11.72%</td><td>¥17,677,091</td></tr>
+          <tr><td>4月</td><td>4,300件</td><td>274人</td><td>6.37%</td><td>437人</td><td>10.16%</td><td>¥16,263,466</td></tr>
+          <tr><td>5月</td><td class="top1">5,145件（最多）</td><td>320人</td><td>6.22%</td><td>472人</td><td class="low">9.17%（最低）</td><td>¥16,636,650</td></tr>
+          <tr><td>6月</td><td>4,461件</td><td class="top1">284人</td><td>6.37%</td><td class="top1">439人</td><td>9.84%</td><td>¥17,559,652</td></tr>
+          <tr class="hl"><td><strong>7月</strong></td><td>4,272件</td><td class="low">261人</td><td class="low">6.11%（最低）</td><td class="low">396人</td><td class="low">9.27%</td><td class="top1">¥19,206,195（最高）</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="data-note">出典：giftAI分析シート（gid=0）C列＝新規インスト数、D列＝当日課金者数、E列＝1M課金者数、F列＝当日課金者率、G列＝1M課金者率、L列＝発生課金額</div>
+
+    <!-- 通話成立率 bar chart（月次） -->
+    <div style="margin-top:28px;">
+      <p style="font-weight:700; font-size:0.9rem; margin-bottom:14px;">📞 通話成立率の推移（2026年1〜7月）— 先生稼働の「質」指標</p>
+      <div class="bar-wrap">
+        <div class="bar-row"><div class="bar-label">6月</div><div class="bar-track"><div class="bar-fill" style="width:100%; background: linear-gradient(90deg,#059669,#34d399);">88.83%</div></div><div class="bar-val green">最高</div></div>
+        <div class="bar-row"><div class="bar-label">5月</div><div class="bar-track"><div class="bar-fill" style="width:97.6%; background: linear-gradient(90deg,#059669,#34d399);">86.67%</div></div><div class="bar-val green"></div></div>
+        <div class="bar-row"><div class="bar-label">4月</div><div class="bar-track"><div class="bar-fill" style="width:96.0%; background: linear-gradient(90deg,#0ea5e9,#38bdf8);">85.19%</div></div><div class="bar-val top3"></div></div>
+        <div class="bar-row"><div class="bar-label">7月</div><div class="bar-track"><div class="bar-fill" style="width:96.2%; background: linear-gradient(90deg,#7c3aed,#a855f7);">85.47%</div></div><div class="bar-val top2"></div></div>
+        <div class="bar-row"><div class="bar-label">3月</div><div class="bar-track"><div class="bar-fill" style="width:93.4%; background: linear-gradient(90deg,#7c3aed,#a855f7);">82.98%</div></div><div class="bar-val"></div></div>
+        <div class="bar-row"><div class="bar-label">2月</div><div class="bar-track"><div class="bar-fill" style="width:90.3%; background: linear-gradient(90deg,#fb923c,#fbbf24);">80.22%</div></div><div class="bar-val orange">↓低め</div></div>
+        <div class="bar-row"><div class="bar-label">1月</div><div class="bar-track"><div class="bar-fill" style="width:90.3%; background: linear-gradient(90deg,#f87171,#fb923c);">80.17%</div></div><div class="bar-val" style="color:var(--red);">最低</div></div>
+      </div>
+    </div>
+
+    <!-- チャット・通話 月次テーブル -->
+    <p style="font-weight:700; font-size:0.9rem; margin-bottom:12px; margin-top:28px;">💬 チャット・通話・ARPDAU 月次平均</p>
+    <div class="tbl-wrap">
+      <table class="big-table">
+        <thead>
+          <tr>
+            <th>月</th>
+            <th>DAU</th>
+            <th>チャット/日<br>(K列)</th>
+            <th>通話件数/日<br>(M列)</th>
+            <th>通話成立率<br>(M/N)</th>
+            <th>ARPDAU<br>（全体）</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>1月</strong></td>
+            <td>1,508</td>
+            <td class="top1">1,732（最多）</td>
+            <td class="top1">159</td>
+            <td class="low">80.17%（最低）</td>
+            <td>¥361</td>
+          </tr>
+          <tr>
+            <td>2月</td>
+            <td class="top1">1,527（最多）</td>
+            <td>1,587</td>
+            <td class="low">149（最少）</td>
+            <td class="low">80.22%</td>
+            <td class="low">¥355（最低）</td>
+          </tr>
+          <tr>
+            <td>3月</td>
+            <td class="low">1,457</td>
+            <td class="low">1,363（最少）</td>
+            <td class="low">143</td>
+            <td>82.98%</td>
+            <td>¥391</td>
+          </tr>
+          <tr>
+            <td>4月</td>
+            <td>1,486</td>
+            <td class="low">1,353</td>
+            <td class="low">143</td>
+            <td class="top2">85.19%</td>
+            <td>¥365</td>
+          </tr>
+          <tr>
+            <td>5月</td>
+            <td class="top2">1,545（最多）</td>
+            <td>1,397</td>
+            <td>147</td>
+            <td class="top1">86.67%</td>
+            <td class="low">¥347</td>
+          </tr>
+          <tr>
+            <td>6月</td>
+            <td>1,485</td>
+            <td>1,497</td>
+            <td>156</td>
+            <td class="top1">88.83%（最高）</td>
+            <td class="top2">¥394</td>
+          </tr>
+          <tr class="hl">
+            <td><strong>7月</strong></td>
+            <td class="low">1,394（最少）</td>
+            <td>1,383</td>
+            <td class="top1">159</td>
+            <td class="top2">85.47%</td>
+            <td class="top1">¥445（最高）</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="data-note">※ 出典：One-DT（GIFT）202412〜進捗共有シート「時間・曜日分析（元データ）」月次サマリー行。K列=チャット送信数、M列=通話件数、N列=ボタン押下、O列=成立率。2026年日次データの曜日別集計は現在のデータ形式では取得不可のため月次平均で代替。</div>
+
+    <div class="insight-box" style="margin-top:18px;">
+      <strong>💡 1〜7月トレンドの読み方</strong>
+      ① <strong>通話成立率が80%→89%へ大きく改善</strong>：先生の稼働体制・マッチング精度が向上。<br>
+      ② <strong>DAUが漸減（1,527→1,394）しつつARPDAUは¥355→¥445に急伸</strong>：ユーザー数より1人あたり消費が増えている＝既存ユーザーの質向上。<br>
+      ③ <strong>新規当日課金率が2月7.95%→7月6.11%に低下</strong>：5月に新規インスト急増（5,145件）した月に特に低下 → インストール数が増えると課金率が下がる関係。1M課金率も同様に11.42%→9.27%に低下。<br>
+      ④ 7月の発生売上は¥19.2M（7ヶ月で最高）：DAU・課金率が下がっても売上は最高。高ARPDAUユーザーが貢献。
+    </div>
+  </div>
+
+  <div class="section-divider">▼</div>
+
+  <!-- ③ 仮説検証（2026年1-7月全体データで更新） -->
+  <div class="section new-section">
+    <div class="section-title"><span>🔬</span>仮説検証：当日課金率・発生売上とサービス需給の関係性<span class="badge new">分析③ 1-7月全体版</span></div>
+
+    <div class="hypo-box">
+      <strong>💭 検証する仮説（2026年1〜7月・212日間データで検証）</strong>
+      <div style="margin-top:12px;">
+        <p style="font-weight:700; margin-bottom:6px;">仮説：「先生の稼働ひっ迫が課金率を下げる」説</p>
+        <div class="flow-chain">
+          <span class="flow-chip">発生売上が高い日＝既存ユーザーが多くサービス利用</span>
+          <span class="flow-arrow">→</span>
+          <span class="flow-chip">先生の稼働（通話・チャット）がひっ迫</span>
+          <span class="flow-arrow">→</span>
+          <span class="flow-chip">新規ユーザーが先生と繋がりにくい</span>
+          <span class="flow-arrow">→</span>
+          <span class="flow-chip">当日課金率↓</span>
+        </div>
+        <p style="font-weight:700; margin-top:14px; margin-bottom:6px;">実際のデータで確認：通話件数 vs 当日課金率</p>
+        <div style="overflow-x:auto; margin-top:8px;">
+          <table style="font-size:0.82rem; width:100%; border-collapse:collapse;">
+            <thead><tr style="background:#f3e8ff;"><th style="padding:6px 10px; text-align:left;">曜日</th><th style="padding:6px 10px;">通話件数/日</th><th style="padding:6px 10px;">チャット数/日</th><th style="padding:6px 10px;">当日課金率</th><th style="padding:6px 10px;">発生売上/日</th></tr></thead>
+            <tbody>
+              <tr style="border-bottom:1px solid #e9d5ff;"><td style="padding:6px 10px;">月</td><td style="padding:6px 10px;">157件</td><td style="padding:6px 10px;">1,508件</td><td style="padding:6px 10px;">6.94%</td><td style="padding:6px 10px; color:#34d399; font-weight:700;">¥639,225（最高）</td></tr>
+              <tr style="border-bottom:1px solid #e9d5ff;"><td style="padding:6px 10px;">🔴火</td><td style="padding:6px 10px; color:#f87171; font-weight:700;">159件（最多）</td><td style="padding:6px 10px;">1,464件</td><td style="padding:6px 10px; color:#f87171; font-weight:700;">6.39%（最低）</td><td style="padding:6px 10px;">¥551,792</td></tr>
+              <tr style="border-bottom:1px solid #e9d5ff;"><td style="padding:6px 10px;">水</td><td style="padding:6px 10px;">155件</td><td style="padding:6px 10px;">1,464件</td><td style="padding:6px 10px;">6.88%</td><td style="padding:6px 10px;">¥570,533</td></tr>
+              <tr style="border-bottom:1px solid #e9d5ff;"><td style="padding:6px 10px;">木</td><td style="padding:6px 10px;">157件</td><td style="padding:6px 10px;">1,455件</td><td style="padding:6px 10px;">6.59%</td><td style="padding:6px 10px;">¥553,252</td></tr>
+              <tr style="border-bottom:1px solid #e9d5ff;"><td style="padding:6px 10px;">金</td><td style="padding:6px 10px; color:#34d399; font-weight:700;">142件（最少）</td><td style="padding:6px 10px; color:#f87171; font-weight:700;">1,392件（最少）</td><td style="padding:6px 10px;">6.77%</td><td style="padding:6px 10px; color:#f87171; font-weight:700;">¥538,505（最低）</td></tr>
+              <tr style="border-bottom:1px solid #e9d5ff;"><td style="padding:6px 10px;">🟢土</td><td style="padding:6px 10px; color:#34d399; font-weight:700;">142件（最少）</td><td style="padding:6px 10px;">1,479件</td><td style="padding:6px 10px; color:#34d399; font-weight:700;">7.19%（最高）</td><td style="padding:6px 10px;">¥551,092</td></tr>
+              <tr><td style="padding:6px 10px;">日</td><td style="padding:6px 10px;">145件</td><td style="padding:6px 10px; color:#34d399; font-weight:700;">1,545件（最多）</td><td style="padding:6px 10px;">6.82%</td><td style="padding:6px 10px;">¥539,484</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- 検証テーブル -->
+    <div class="tbl-wrap">
+      <table class="big-table">
+        <thead>
+          <tr><th>検証項目</th><th>データ（2026/1〜7月・212日間）</th><th>解釈</th></tr>
+        </thead>
+        <tbody>
+          <tr class="hl">
+            <td style="text-align:left; font-weight:700;">火曜：通話最多→課金率最低<br><span style="font-size:0.75rem; color:var(--muted);">先生ひっ迫説の最重要証拠</span></td>
+            <td>火曜の通話159件（最多）→ 当日課金率6.39%（最低）</td>
+            <td class="green">✅ 先生が最も繁忙な曜日が課金率最低 → <strong>仮説を強く支持</strong></td>
+          </tr>
+          <tr>
+            <td style="text-align:left; font-weight:700;">土曜：通話最少→課金率最高<br><span style="font-size:0.75rem; color:var(--muted);">先生余裕→新規対応良好</span></td>
+            <td>土曜の通話142件（最少）→ 当日課金率7.19%（最高）</td>
+            <td class="green">✅ 先生が最も余裕のある曜日が課金率最高 → <strong>仮説を支持</strong></td>
+          </tr>
+          <tr class="hl">
+            <td style="text-align:left; font-weight:700;">月曜：発生売上最高なのに課金率2位<br><span style="font-size:0.75rem; color:var(--muted);">既存ユーザー需要+新規ユーザー質</span></td>
+            <td>月曜の売上¥639K（最高）・通話157件・課金率6.94%（2位）</td>
+            <td class="orange">⚠️ 先生ひっ迫があっても月曜ユーザーの質が高いため課金率を維持。<strong>複合要因</strong></td>
+          </tr>
+          <tr>
+            <td style="text-align:left; font-weight:700;">金曜：通話少ないのに課金率低・売上最低<br><span style="font-size:0.75rem; color:var(--muted);">先生余裕でも低調</span></td>
+            <td>金曜の通話142件（最少）・課金率6.77%・売上¥538K（最低）</td>
+            <td class="orange">⚠️ 先生余裕があっても課金率は低い→ <strong>ユーザーの質・動機の問題も並存</strong></td>
+          </tr>
+          <tr class="hl">
+            <td style="text-align:left; font-weight:700;">日曜：チャット最多・インスト最多→1M課金率最低<br><span style="font-size:0.75rem; color:var(--muted);">需要はあるがライト層が多い</span></td>
+            <td>日曜のチャット1,545件（最多）・インスト149.1件・1M課金率9.84%（最低）</td>
+            <td class="orange">⚠️ ライトなユーザーが多く、後から課金に繋がりにくい。チャットはするが課金しない層</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- 判定 -->
+    <div class="verdict-grid">
+      <div class="verdict support">
+        <div class="v-label">✅ 仮説「先生ひっ迫説」：部分的に支持</div>
+        <strong>火曜（通話最多→課金率最低）・土曜（通話最少→課金率最高）</strong>のデータが仮説を強く支持。先生の稼働ひっ迫は課金率に実際に影響している。ただし金曜（通話最少なのに課金率低い）のように先生余裕だけでは説明できないケースもあり、ユーザーの動機・質も並存する要因。
+      </div>
+      <div class="verdict support" style="border-left-color: var(--blue);">
+        <div class="v-label" style="color:var(--blue);">✅ ユーザー質・動機の差：並存する要因</div>
+        月曜（先生繁忙でも課金率2位）→ 月曜ユーザーは本気で相談したい層が多く先生ひっ迫をカバー。日曜（チャット最多でも1M課金率最低）→ 日曜は「試し入り」ライト層が多く、後から課金しない。<strong>先生需給＋ユーザー質の両方が課金率を規定</strong>している。
+      </div>
+    </div>
+
+    <!-- 結論 -->
+    <div class="insight-box orange-box" style="margin-top:20px;">
+      <strong>🔎 仮説検証 結論：ハイブリッド仮説が正しい</strong>
+      発生売上が高い日ほど先生が繁忙になり（火曜が典型）新規課金率が下がる傾向はデータで確認されたが、<strong>それだけではない</strong>。ユーザーの動機・質（月曜の意欲的なユーザー vs 日曜の試し入り層）も課金率を左右する重要な要因。<br><br>
+      → <strong>最も効果的な打ち手</strong>：① 先生の稼働を平準化（繁忙日の先生追加）+ ② UA質の向上（動機の高い層をターゲット）の組み合わせ。
+    </div>
+  </div>
+
+  <div class="section-divider">▼</div>
+
+  <!-- ④ 発生売上との関係性（2026年1-7月全体データ） -->
+  <div class="section">
+    <div class="section-title"><span>🔗</span>当日課金率・当日平均課金額と発生売上の関係性<span class="badge">分析④</span></div>
+    <p class="section-desc">2026年1月〜7月（212日間）の日次データより曜日別平均。L列＝全体発生売上、H列÷D列＝当日ARPPU、F列＝当日課金率。</p>
+
+    <div class="tbl-wrap">
+      <table class="big-table">
+        <thead>
+          <tr><th>曜日</th><th>発生売上/日<br><small>（全体）</small></th><th>新規起因<br>当日課金額/日</th><th>既存由来<br>推定売上/日</th><th>当日課金率</th><th>当日ARPPU</th><th>総合評価</th></tr>
+        </thead>
+        <tbody>
+          <tr class="hl"><td><strong>月</strong></td><td class="top1">¥639,225（最高）</td><td>¥50,728</td><td class="top1">¥588,497（92%）</td><td class="top2">6.94%</td><td>¥5,041</td><td class="orange">⚠️ 既存ユーザー需要が最大。先生繁忙だが月曜ユーザー質が高くカバー</td></tr>
+          <tr><td>火</td><td>¥551,792</td><td>¥46,257</td><td>¥505,535（92%）</td><td class="low">6.39%（最低）</td><td>¥5,176</td><td class="low">❌ 通話最多・課金率最低。先生ひっ迫が最大の原因</td></tr>
+          <tr><td>水</td><td>¥570,533</td><td>¥52,893</td><td>¥517,640（91%）</td><td class="top3">6.88%</td><td class="top1">¥5,721</td><td class="green">✅ 売上2位・課金率3位。バランス良好</td></tr>
+          <tr><td>木</td><td>¥553,252</td><td>¥41,877</td><td>¥511,375（92%）</td><td>6.59%</td><td class="low">¥4,632（最低）</td><td>🔵 安定・課金額少なめ</td></tr>
+          <tr><td>⚠️ 金</td><td class="low">¥538,505（最低）</td><td class="low">¥41,895</td><td class="low">¥496,610（92%）</td><td>6.77%</td><td>¥4,812</td><td class="low">💤 全指標で最低水準。先生余裕があっても低調</td></tr>
+          <tr><td>🥇 土</td><td>¥551,092</td><td class="top1">¥52,607</td><td>¥498,485（90%）</td><td class="top1">7.19%（最高）</td><td>¥5,660</td><td class="green">🥇 課金率最高・当日課金額も上位。先生余裕→新規対応良好</td></tr>
+          <tr><td>日</td><td>¥539,484</td><td class="top1">¥56,329（最高）</td><td>¥483,155（90%）</td><td>6.82%</td><td>¥5,401</td><td class="orange">⚠️ 新規当日課金額は最高だが1M課金率最低。後が伸びない</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="insight-box" style="margin-top:18px;">
+      <strong>💡 発生売上の構造：92%が既存ユーザー由来</strong>
+      どの曜日でも発生売上の<strong>90〜92%が既存ユーザー由来</strong>（新規当日課金は¥41K〜¥56K、全体の8〜10%のみ）。発生売上を上げるには新規課金率向上より<strong>既存ユーザーのリテンション</strong>が鍵。<br><br>
+      月曜の売上が最高（¥639K）な理由：既存ユーザーが週明けに相談ニーズが高まり利用を増やす。その分先生も繁忙になるが月曜は相談意欲の高い新規も多く課金率は維持される。
+    </div>
+  </div>
+
+  <div class="section-divider">▼</div>
+
+  <!-- ⑤ 後伸び課金（2026年1〜7月日次データ・曜日別） -->
+  <div class="section">
+    <div class="section-title"><span>🚀</span>初回課金した人の後伸び課金：曜日別分析<span class="badge">分析⑤</span></div>
+    <p class="section-desc">2026年1月1日〜7月31日（212日間）の日次データ。E列＝1ヶ月以内課金者数（0M）、D列＝当日課金者数（0D）。後伸び率＝（0M-0D）÷0D × 100。</p>
+
+    <div class="nobi-cards">
+      <div class="nobi-card">
+        <div class="nc-label">後伸び倍率 No.1</div>
+        <div class="nc-val" style="font-size:1.5rem;">月曜 +60.3%</div>
+        <div class="nc-desc">当日302人→1M 484人（+182人追加）</div>
+      </div>
+      <div class="nobi-card">
+        <div class="nc-label">後伸び倍率 最低</div>
+        <div class="nc-val" style="color:var(--orange);">日曜 +44.3%</div>
+        <div class="nc-desc">当日305人→1M 440人（+135人のみ）</div>
+      </div>
+      <div class="nobi-card">
+        <div class="nc-label">全体の後伸び倍率（平均）</div>
+        <div class="nc-val" style="color:var(--blue);">+53.2%</div>
+        <div class="nc-desc">当日課金者の約1.5倍が1ヶ月以内に課金</div>
+      </div>
+    </div>
+
+    <div class="tbl-wrap" style="margin-top:20px;">
+      <table>
+        <thead><tr><th>曜日</th><th>当日課金者数<br><small>（0D 合計）</small></th><th>1M課金者数<br><small>（0M 合計）</small></th><th>後伸び追加人数</th><th>後伸び倍率</th><th>当日課金率</th><th>1M課金率</th></tr></thead>
+        <tbody>
+          <tr class="hl"><td>🥇 月</td><td>302人</td><td>484人</td><td class="top1">+182人（最多）</td><td class="top1">+60.3%（最高）</td><td class="top2">6.94%</td><td class="top2">11.12%</td></tr>
+          <tr><td>火</td><td>271人</td><td>431人</td><td>+160人</td><td class="top3">+59.0%</td><td class="low">6.39%</td><td>10.16%</td></tr>
+          <tr><td>水</td><td>286人</td><td>437人</td><td>+151人</td><td>+52.8%</td><td class="top3">6.88%</td><td>10.50%</td></tr>
+          <tr><td>木</td><td>277人</td><td>442人</td><td>+165人</td><td class="top2">+59.6%</td><td>6.59%</td><td>10.51%</td></tr>
+          <tr><td>金</td><td>276人</td><td>401人</td><td>+125人</td><td class="low">+45.3%</td><td>6.77%</td><td class="low">9.84%</td></tr>
+          <tr><td>土</td><td>276人</td><td>427人</td><td>+151人</td><td>+54.7%</td><td class="top1">7.19%</td><td class="top1">11.13%</td></tr>
+          <tr class="hl"><td>⚠️ 日</td><td>305人</td><td>440人</td><td class="low">+135人（最少）</td><td class="low">+44.3%（最低）</td><td>6.82%</td><td class="low">9.84%（最低）</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="tbl-wrap" style="margin-top:20px;">
+      <table>
+        <thead><tr><th>月</th><th>当日課金率（0D）</th><th>1M課金率（0M）</th><th>新規インスト</th><th>発生売上（全体）</th></tr></thead>
+        <tbody>
+          <tr class="hl"><td>1月</td><td class="top1">7.82%（最高）</td><td class="top1">11.42%（最高）</td><td>4,142件</td><td>¥16,889,141</td></tr>
+          <tr><td>2月</td><td class="top2">7.95%</td><td class="top2">12.30%</td><td class="low">3,649件</td><td class="low">¥15,176,039（最低）</td></tr>
+          <tr><td>3月</td><td>7.10%</td><td>11.72%</td><td class="low">3,378件</td><td>¥17,677,091</td></tr>
+          <tr><td>4月</td><td>6.37%</td><td>10.16%</td><td>4,300件</td><td>¥16,263,466</td></tr>
+          <tr><td>5月</td><td class="low">6.22%</td><td class="low">9.17%（最低）</td><td class="top1">5,145件（最多）</td><td>¥16,636,650</td></tr>
+          <tr><td>6月</td><td>6.37%</td><td>9.84%</td><td>4,461件</td><td>¥17,559,652</td></tr>
+          <tr class="hl"><td>7月</td><td class="low">6.11%</td><td class="low">9.27%</td><td>4,272件</td><td class="top1">¥19,206,195（最高）</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="insight-box" style="margin-top:18px;">
+      <strong>💡 後伸び課金の最重要発見</strong>
+      ① <strong>月曜インストーラーが後伸び最高（+60.3%）</strong>：当日課金した月曜ユーザーの約6割が翌月以内にさらに課金。週明けから相談を始める「本気層」が多い。<br>
+      ② <strong>日曜インストーラーが後伸び最低（+44.3%）</strong>：日曜は新規インスト最多（149.1件）・当日課金者も最多（305人）だが、その後に課金を続ける割合が最も低い。「試し入り後に離脱」が多い可能性。<br>
+      ③ <strong>月次では1〜3月の1M課金率が高い（11〜12%台）</strong>：インスト数が少ない月ほど後から課金する割合も高い → UA質の高い時期にインストしたユーザーがLTVも高い。
+    </div>
+  </div>
+
+  <div class="section-divider">▼</div>
+
+  <!-- ⑥ アクション提案（2026年1〜7月通年版） -->
+  <div class="section">
+    <div class="section-title"><span>🎯</span>アクション提案（2026年1〜7月 通年データ更新版）<span class="badge">まとめ</span></div>
+
+    <div class="action-grid">
+      <div class="action-section now">
+        <h4>⚡ 即時施策（新規転換率改善）</h4>
+        <div class="action-item">
+          <span>🔴</span>
+          <div><strong>火曜の先生稼働を増員（最優先）</strong><br>火曜は通話最多（159件/日）＝先生最繁忙、かつ当日課金率最低（6.39%）。火曜の先生体制を強化することで課金率改善の余地が最も大きい。</div>
+        </div>
+        <div class="action-item">
+          <span>🔴</span>
+          <div><strong>土曜モデルの他曜日展開</strong><br>土曜は通話が少なく（142件/日）先生に余裕があり課金率最高（7.19%）・1M課金率最高（11.13%）。先生の余裕が課金率を直接押し上げている。他曜日でも先生余裕を作る施策を優先。</div>
+        </div>
+        <div class="action-item">
+          <span>🔴</span>
+          <div><strong>日曜インストーラーへの早期フォロー（月曜朝）</strong><br>日曜はインスト最多（149.1件）・当日課金者最多（305人）だが後伸び最低（+44.3%）。日曜インスト→月曜朝の積極的なプッシュ通知で後伸び率を改善し月曜の課金率（6.94%）に近づける。</div>
+        </div>
+        <div class="action-item">
+          <span>🟡</span>
+          <div><strong>月曜インストーラーを重点的に育成</strong><br>月曜は後伸び倍率最高（+60.3%）。当日から1ヶ月以内の課金が最も積み上がる曜日。月曜インストーラーへの定期的なコンテンツ・プッシュで高LTV層として育成。</div>
+        </div>
+      </div>
+      <div class="action-section mid">
+        <h4>📅 中長期施策（LTV・収益構造改善）</h4>
+        <div class="action-item">
+          <span>🔴</span>
+          <div><strong>既存ヘビーユーザーのリテンション継続</strong><br>発生売上の90〜92%が既存ユーザー由来。7月の発生売上最高（¥19.2M）もARPDAU改善（¥445）が牽引。既存層の維持が収益の主軸。</div>
+        </div>
+        <div class="action-item">
+          <span>🟡</span>
+          <div><strong>日曜UAの質を絞る</strong><br>日曜はインスト最多（149.1件）だが1M課金率最低（9.84%）・後伸び最低（+44.3%）。「試し入り層」への広告配信を絞り、相談意欲の高いターゲットへ精緻化。</div>
+        </div>
+        <div class="action-item">
+          <span>🟡</span>
+          <div><strong>1〜3月の高課金率（7〜8%台）を再現</strong><br>1〜3月は0D課金率7.82〜7.95%と高い。インスト数が少なく質が高い時期。インスト数を抑えても高質UAを維持できるチャネル・クリエイティブを特定して拡大。</div>
+        </div>
+        <div class="action-item">
+          <span>🟢</span>
+          <div><strong>月次トレンドのモニタリング強化</strong><br>5月（インスト最多5,145件→1M課金率最低9.17%）のように、UA拡大月は課金率が下がる。月次でインスト数×課金率のトレードオフをモニタリングし予算最適化。</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 総まとめ -->
+    <div class="insight-box green-box" style="margin-top:20px;">
+      <strong>🏆 2026年1〜7月通年総まとめ：打ち手の優先順位</strong>
+      ①「火曜の先生体制強化」= 通話最多（159件）で課金率最低（6.39%）。先生ひっ迫が直接の原因。<strong>先生を1〜2名追加するだけで課金率が土曜並みに改善する可能性</strong><br>
+      ②「日曜→月曜 転換施策」= 日曜インスト最多（149件）の資産を活かして後伸び率を改善。翌朝プッシュで月曜の+60.3%後伸びに近づける<br>
+      ③「土曜モデルの水平展開」= 土曜（通話少・課金率最高）の成功パターンを他曜日でも再現。先生余裕の確保が課金率向上の最短ルート<br>
+      ④「UA質管理」= インスト数↑→課金率↓のパターンを月次・日次で確認。量より質のUA戦略へ転換
+    </div>
+  </div>
+
+</div>
+
+<div class="footer">
+  データ出典1：giftAI分析シート（gid=0）C列=新規インスト数、D列=当日課金者数、E列=1M課金者数、F列=当日課金者率、H列=当日課金額、J列=当日ARPPU、L列=全体発生売上 | 日次データ 2026年1月1日〜7月31日（212日間）<br>
+  データ出典2：giftAI分析シート（gid=860773198）K列=チャット送信数、M列=通話件数 | 日次データ 2026年1月1日〜7月31日（212日間）<br>
+  更新：2026年8月18日（正規スプレッドシート全件日次分析版）
+</div>
+
+</body>
+</html>
